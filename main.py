@@ -6,59 +6,30 @@ os.environ["SDL_VIDEO_CENTERED"] = "1"
 
 import pgzrun
 from pgzero.actor import Actor
+from pgzero import clock
 
 WIDTH = 800
 HEIGHT = 800
 TITLE = 'GridAgent'
 
 
-whites = []
-for i in range(80):
-    white_character = Actor("white_filled", (10000, 10000))
-    whites.append(white_character)
-chosen_whites = []
-chosen_number = -1
+whites = [Actor("white_filled", (10000, 10000)), ]
 
 chicken = Actor("black_filled")
 chicken.pos = WIDTH/2, HEIGHT/2
 
-def draw():
-    screen.fill("green")
-    chicken.draw()
-
-    for white in whites:
-        white.draw()
-
-
-def update():
-    global chosen_number
-
+def check_algorithm():
     for white in whites:
         if chicken.colliderect(white):
+
+            white.pos = (10000, 10000)
+            whites.remove(white)
+
             chicken.angle += 90
 
-            if chicken.angle == 90:
-                 chicken.x -= 10
-
-            if chicken.angle == 180:
-                chicken.y += 10
-
-            if chicken.angle == 270:
-                chicken.x += 10
-
-            if chicken.angle == 360 or chicken.angle == 0:
+            if chicken.angle == 0 or chicken.angle == 360:
                 chicken.y -= 10
                 chicken.angle = 0
-
-        if not chicken.colliderect(white):
-
-            while chosen_number not in chosen_whites:
-                    chosen_number = randint(0, 79)
-
-                    if chosen_number not in chosen_whites:
-                        chosen_whites.append(chosen_number)
-
-            whites[chosen_number].pos = chicken.pos
 
             if chicken.angle == 90:
                 chicken.x -= 10
@@ -69,12 +40,60 @@ def update():
             if chicken.angle == 270:
                 chicken.x += 10
 
-            if chicken.angle == 360 or chicken.angle == 0:
-                chicken.y -= 10
-                chicken.angle = 0
+    else:
+        white = Actor("white_filled", chicken.pos)
+        whites.append(white)
 
-        print(chicken.pos)
+        chicken.angle -= 90
+
+        if chicken.angle == 0 or abs(chicken.angle) == 360:
+            chicken.y -= 10
+            chicken.angle = 0
+
+        if abs(chicken.angle) == 90:
+            chicken.x += 10
+
+        if abs(chicken.angle) == 180:
+            chicken.y += 10
+
+        if abs(chicken.angle) == 270:
+            chicken.x -= 10
 
 
+def draw():
+    screen.fill("darkgreen")
+
+    for white in whites:
+        white.draw()
+
+    chicken.draw()
+
+
+def update():
+    if keyboard.up:
+        chicken.y += 4
+
+        for white in whites:
+            white.y += 4
+
+    if keyboard.down:
+        chicken.y -= 4
+
+        for white in whites:
+            white.y -= 4
+
+    if keyboard.right:
+        chicken.x -= 4
+
+        for white in whites:
+            white.x -= 4
+
+    if keyboard.left:
+        chicken.x += 4
+
+        for white in whites:
+            white.x += 4
+
+clock.schedule_interval(check_algorithm, 0.01)
 
 pgzrun.go()
