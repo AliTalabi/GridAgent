@@ -15,7 +15,7 @@ TITLE = 'GridAgent'
 
 whites = [Actor("white_filled", (10000, 10000)), ]
 
-chicken = Actor("black_filled")
+chicken = Actor("black_filled2")
 chicken.pos = WIDTH/2, HEIGHT/2
 
 def check_algorithm():
@@ -25,9 +25,9 @@ def check_algorithm():
             white.pos = (10000, 10000)
             whites.remove(white)
 
-            chicken.angle += 90
+            chicken.angle = abs(chicken.angle - 90)
 
-            if chicken.angle == 0 or chicken.angle == 360:
+            if  chicken.angle == 0 or chicken.angle == 360:
                 chicken.y -= 10
                 chicken.angle = 0
 
@@ -40,24 +40,28 @@ def check_algorithm():
             if chicken.angle == 270:
                 chicken.x += 10
 
+            break
+
     else:
         white = Actor("white_filled", chicken.pos)
         whites.append(white)
 
-        chicken.angle -= 90
+        chicken.angle = abs(chicken.angle + 90)
 
-        if chicken.angle == 0 or abs(chicken.angle) == 360:
+        if chicken.angle == 0 or chicken.angle == 360:
             chicken.y -= 10
             chicken.angle = 0
 
-        if abs(chicken.angle) == 90:
+        if chicken.angle == 90:
             chicken.x += 10
 
-        if abs(chicken.angle) == 180:
+        if chicken.angle == 180:
             chicken.y += 10
 
-        if abs(chicken.angle) == 270:
+        if chicken.angle == 270:
             chicken.x -= 10
+
+    print(chicken.angle)
 
 
 def draw():
@@ -94,6 +98,10 @@ def update():
         for white in whites:
             white.x += 4
 
-clock.schedule_interval(check_algorithm, 0.01)
+def on_key_down(key):
+    if key == keys.SPACE:
+        check_algorithm()
+
+clock.schedule_interval(check_algorithm, 0.001)
 
 pgzrun.go()
