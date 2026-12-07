@@ -1,6 +1,4 @@
 import os
-import time
-from random import randint
 
 os.environ["SDL_VIDEO_CENTERED"] = "1"
 
@@ -15,21 +13,26 @@ TITLE = 'GridAgent'
 
 whites = [Actor("white_filled", (10000, 10000)), ]
 
+angles = [0, 90, 180, 270]
+angle_num = 0
+
 chicken = Actor("black_filled2")
 chicken.pos = WIDTH/2, HEIGHT/2
 
 def check_algorithm():
+    global angle_num
+
     for white in whites:
         if chicken.colliderect(white):
 
             white.pos = (10000, 10000)
             whites.remove(white)
 
-            chicken.angle = abs(chicken.angle - 90)
+            angle_num += 1
+            chicken.angle = angles[angle_num % 4]
 
-            if  chicken.angle == 0 or chicken.angle == 360:
+            if  chicken.angle == 0:
                 chicken.y -= 10
-                chicken.angle = 0
 
             if chicken.angle == 90:
                 chicken.x -= 10
@@ -46,11 +49,11 @@ def check_algorithm():
         white = Actor("white_filled", chicken.pos)
         whites.append(white)
 
-        chicken.angle = abs(chicken.angle + 90)
+        angle_num -= 1
+        chicken.angle = angles[angle_num % 4]
 
-        if chicken.angle == 0 or chicken.angle == 360:
+        if chicken.angle == 0:
             chicken.y -= 10
-            chicken.angle = 0
 
         if chicken.angle == 90:
             chicken.x += 10
@@ -102,6 +105,6 @@ def on_key_down(key):
     if key == keys.SPACE:
         check_algorithm()
 
-clock.schedule_interval(check_algorithm, 0.001)
+# clock.schedule_interval(check_algorithm, 0.001)
 
 pgzrun.go()
