@@ -56,15 +56,13 @@ def check_algorithm():
             chicken.y -= 10
 
         if chicken.angle == 90:
-            chicken.x += 10
+            chicken.x -= 10
 
         if chicken.angle == 180:
             chicken.y += 10
 
         if chicken.angle == 270:
-            chicken.x -= 10
-
-    print(chicken.angle)
+            chicken.x += 10
 
 
 def draw():
@@ -104,7 +102,8 @@ def update():
 def on_key_down(key):
     if key == keys.SPACE:
         check_algorithm()
+        print(chicken.angle)
 
-# clock.schedule_interval(check_algorithm, 0.001)
+clock.schedule_interval(check_algorithm, 0.001)
 
 pgzrun.go()
