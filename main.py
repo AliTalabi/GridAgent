@@ -1,4 +1,5 @@
 import os
+import pygame
 
 os.environ["SDL_VIDEO_CENTERED"] = "1"
 
@@ -6,8 +7,8 @@ import pgzrun
 from pgzero.actor import Actor
 from pgzero import clock
 
-WIDTH = 800
-HEIGHT = 800
+WIDTH = 1920
+HEIGHT = 1080
 TITLE = 'GridAgent'
 
 
@@ -103,6 +104,9 @@ def on_key_down(key):
     if key == keys.SPACE:
         check_algorithm()
         print(chicken.angle)
+
+    if key == keys.F11:
+        pygame.display.toggle_fullscreen()
 
 clock.schedule_interval(check_algorithm, 0.001)
 
