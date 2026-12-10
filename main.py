@@ -108,6 +108,6 @@ def on_key_down(key):
     if key == keys.F11:
         pygame.display.toggle_fullscreen()
 
-clock.schedule_interval(check_algorithm, 0.001)
+# clock.schedule_interval(check_algorithm, 0.001)
 
 pgzrun.go()
