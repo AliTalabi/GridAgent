@@ -17,7 +17,7 @@ whites = [Actor("white_filled", (10000, 10000)), ]
 angles = [0, 90, 180, 270]
 angle_num = 0
 
-chicken = Actor("black_filled2")
+chicken = Actor("black_filled")
 chicken.pos = WIDTH/2, HEIGHT/2
 
 def check_algorithm():
